@@ -1,0 +1,356 @@
+/* ==================== CONFIGURAÇÕES GERAIS ==================== */
+:root {
+    --primary-color: #1a1a1a;
+    --accent-color: #c5a880; /* Dourado/Bronze clássico */
+    --bg-color: #f3f0ea; /* Tom de papel antigo suave */
+    --book-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    --text-color: #2c2c2c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', 'Times New Roman', serif; /* Fontes de estilo livro */
+}
+
+body {
+    background-color: #e0dbd1;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==================== CABEÇALHO & MENU ==================== */
+header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 15px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    font-weight: normal;
+    color: var(--accent-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #ccc;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    color: #fff;
+    border-color: var(--accent-color);
+    background-color: rgba(197, 168, 128, 0.1);
+}
+
+/* ==================== CONTAINER DO LIVRO ==================== */
+.book-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    perspective: 1500px; /* Crucial para o efeito 3D */
+}
+
+.book {
+    position: relative;
+    width: 450px;
+    height: 580px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==================== DESIGN DAS PÁGINAS ==================== */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    backface-visibility: hidden;
+}
+
+.page-content {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    padding: 35px;
+    border-radius: 4px 12px 12px 4px;
+    box-shadow: var(--book-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 10px solid #d4cebe; /* Lombada interna */
+    position: relative;
+}
+
+/* Conteúdo interno rolável se necessário */
+.scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    margin: 15px 0;
+    padding-right: 5px;
+}
+
+/* Barra de rolagem estilizada vintage */
+.scroll-content::-webkit-scrollbar {
+    width: 5px;
+}
+.scroll-content::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 10px;
+}
+
+/* Efeito de virada 3D para a esquerda */
+.page.flipped {
+    transform: rotateY(-180s); /* Controlado dinamicamente via JS */
+}
+
+/* Número das Páginas */
+.page-number {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+/* ==================== ESTILIZAÇÃO DA CAPA (PÁG 1) ==================== */
+.cover-page {
+    background-color: #2b261f;
+    color: #f5f2eb;
+    border-left: none;
+    border-radius: 8px;
+}
+
+.cover-border {
+    border: 2px solid var(--accent-color);
+    height: 100%;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.cover-page h2 {
+    color: #fff;
+    font-size: 2.2rem;
+    border: none;
+    margin-bottom: 20px;
+}
+
+.cover-page .highlight {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.cover-page .subtitle {
+    font-style: italic;
+    color: #d4cfc5;
+    font-size: 1rem;
+}
+
+.decoration {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    margin: 20px 0;
+}
+
+.start-btn {
+    background-color: var(--accent-color);
+    color: #1a1a1a;
+    border: none;
+    padding: 10px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    border-radius: 4px;
+}
+
+.start-btn:hover {
+    background-color: #dfbe91;
+}
+
+/* ==================== PONTOS TURÍSTICOS (PÁG 3) ==================== */
+.tourist-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tourist-card {
+    background-color: rgba(255,255,255,0.5);
+    padding: 12px;
+    border-left: 3px solid var(--accent-color);
+    border-radius: 0 4px 4px 0;
+}
+
+.tourist-card h3 {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.tourist-card p {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* ==================== QUEM SOMOS (PÁG 4) ==================== */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    font-size: 2.5rem;
+    background-color: var(--accent-color);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-header h3 {
+    font-size: 1.2rem;
+}
+
+.role {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+}
+
+/* ==================== BOTÕES DE NAVEGAÇÃO INTERNA ==================== */
+.page-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.page-footer-nav button {
+    background: transparent;
+    border: none;
+    color: var(--accent-color);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.page-footer-nav button:hover {
+    color: var(--primary-color);
+}
+
+/* ==================== RODAPÉ ==================== */
+footer {
+    background-color: var(--primary-color);
+    color: #777;
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 0.85rem;
+}
+
+/* ==================== RESPONSIVIDADE (CELULAR) ==================== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.2rem;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .header-container {
+        justify-content: center;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .book-container {
+        padding: 20px 10px;
+    }
+
+    .book {
+        width: 100%;
+        height: auto;
+        min-height: 520px;
+        transform-style: flat; /* Desativa 3D complexo no celular para evitar quebras */
+    }
+
+    .page {
+        position: relative;
+        display: none; /* Em telas menores, exibe de forma simples via show/hide */
+        width: 100%;
+        height: 100%;
+        transform: none !important;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    .page-content {
+        border-left: none;
+        border-radius: 8px;
+    }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memórias de São Paulo - Livro Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>Memórias de São Paulo</h1>
+            <nav>
+                <ul>
+                    <li><button onclick="goToPage(1)" class="nav-btn active" id="btn-p1">Capa</button></li>
+                    <li><button onclick="goToPage(2)" class="nav-btn" id="btn-p2">História</button></li>
+                    <li><button onclick="goToPage(3)" class="nav-btn" id="btn-p3">Turismo</button></li>
+                    <li><button onclick="goToPage(4)" class="nav-btn" id="btn-p4">Quem Somos</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="book-container">
+        <div class="book" id="book">
+            
+            <div class="page active" id="page1" style="z-index: 4;">
+                <div class="page-content cover-page">
+                    <div class="cover-border">
+                        <span class="page-number">1</span>
+                        <h2>Memórias de <br><span class="highlight">São Paulo</span></h2>
+                        <p class="subtitle">Uma viagem interativa pela história, cultura e segredos da maior metrópole da América Latina.</p>
+                        <div class="decoration">✦ ✦ ✦</div>
+                        <button class="start-btn" onclick="goToPage(2)">Abrir Livro ➔</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page2" style="z-index: 3;">
+                <div class="page-content">
+                    <span class="page-number">2</span>
+                    <h2>Fundação e Evolução</h2>
+                    <div class="scroll-content">
+                        <p>A história de São Paulo começou em <strong>25 de janeiro de 1554</strong>, com a fundação do Colégio dos Jesuítas por padres como Manuel da Nóbrega e José de Anchieta, no alto de uma colina entre os rios Tamanduateí e Anhangabaú.</p>
+                        <p>O que começou como uma pequena e isolada vila de Piratininga transformou-se, ao longo dos séculos, no ponto de partida dos <strong>Bandeirantes</strong>, exploradores que expandiram as fronteiras do Brasil colonial.</p>
+                        <p>No final do século XIX e início do século XX, o <strong>ciclo do café</strong> e a chegada em massa de imigrantes italianos, japoneses, portugueses, espanhóis e sírio-libaneses impulsionaram a industrialização, moldando a metrópole multicultural que conhecemos hoje.</p>
+                    </div>
+                    <div class="page-footer-nav">
+                        <button onclick="goToPage(1)">◀ Voltar</button>
+                        <button onclick="goToPage(3)">Avançar ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page3" style="z-index: 2;">
+                <div class="page-content">
+                    <span class="page-number">3</span>
+                    <h2>Pontos Turísticos</h2>
+                    <div class="scroll-content">
+                        <p>São Paulo respira cultura, arte e lazer. Conheça três dos pontos mais emblemáticos da capital paulista:</p>
+                        
+                        <div class="tourist-grid">
+                            <div class="tourist-card">
+                                <h3>Avenida Paulista & MASP</h3>
+                                <p>Símbolo financeiro e cultural, abriga o famoso vão livre do museu projetado por Lina Bo Bardi.</p>
+                            </div>
+                            <div class="tourist-card">
+                                <h3>Parque do Ibirapuera</h3>
+                                <p>O pulmão verde da cidade, repleto de museus, lagos e projetado pelo arquiteto Oscar Niemeyer.</p>
+                            </div>
+                            <div class="tourist-card">
+                                <h3>Mercado Municipal</h3>
+                                <p>Famoso por sua arquitetura de vitrais e o clássico e gigante sanduíche de mortadela.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-footer-nav">
+                        <button onclick="goToPage(2)">◀ Voltar</button>
+                        <button onclick="goToPage(4)">Avançar ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page4" style="z-index: 1;">
+                <div class="page-content profile-page">
+                    <span class="page-number">4</span>
+                    <h2>Quem Somos</h2>
+                    <div class="scroll-content">
+                        <div class="profile-header">
+                            <div class="profile-avatar">👤</div>
+                            <div>
+                                <h3>Pedro Paulo</h3>
+                                <p class="role">Estudante de Desenvolvimento Web</p>
+                            </div>
+                        </div>
+                        <p>Olá! Este projeto foi desenvolvido para demonstrar habilidades em estruturação semântica em HTML5, estilização avançada com CSS3 (utilizando propriedades 3D para o efeito flipbook) e interatividade dinâmica em JavaScript.</p>
+                        <p>O maior objetivo foi recriar a sensação tátil de ler um livro físico, adaptando essa experiência para telas de computadores e smartphones de forma fluida.</p>
+                    </div>
+                    <div class="page-footer-nav">
+                        <button onclick="goToPage(3)">◀ Voltar ao Início</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Memórias de São Paulo - Livro Digital Interativo. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
